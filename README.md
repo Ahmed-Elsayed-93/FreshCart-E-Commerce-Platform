@@ -1,59 +1,235 @@
-# ECommerce
+# FreshCart E-Commerce Platform
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+<div align="center">
 
-## Development server
+**FreshCart** is a modern, responsive e-commerce platform built with **Angular v22**, reusable standalone components, Angular Signals, server-side rendering, and Tailwind CSS.
 
-To start a local development server, run:
+[Live Demo](#) · [GitHub Repository](https://github.com/Ahmed-Elsayed-93/FreshCart-E-Commerce-Platform)
+
+![Angular](https://img.shields.io/badge/Angular-v22-DD0031?logo=angular)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?logo=tailwindcss)
+![RxJS](https://img.shields.io/badge/RxJS-Reactive-B7178C)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+</div>
+
+## Demo Account (For Testing)
+
+> Use the registration flow to create a personal test account, or use these sample credentials with the connected FreshCart API.
+
+| Field | Value |
+| --- | --- |
+| Email | `demo@freshcart.com` |
+| Password | `FreshCart@123` |
+
+The credentials can be used to explore protected routes such as Cart, Wishlist, Checkout, Orders, Account, Addresses, and Change Password.
+
+## Project Overview
+
+FreshCart delivers a complete shopping experience from product discovery through checkout and account management. The application uses Angular standalone architecture, lazy-loaded feature routes, reactive signals, and SSR-aware route rendering to keep catalog pages fast and search-engine friendly while keeping authenticated data client-side.
+
+Users can browse products and brands, filter categories, search the complete catalog, manage wishlist and cart state, create orders, track previous purchases, update profile and address information, and change account passwords.
+
+## Key Features
+
+### Authentication & Account Recovery
+
+- User registration and login
+- JWT-based authentication
+- Route protection with `loggedGuard`
+- Forgot-password email flow
+- OTP/reset-code verification
+- Set a new password
+- Change password and update profile settings
+- Address book with create and delete actions
+- Password visibility controls across auth forms
+
+### Product Discovery
+
+- Featured products and category sections
+- Shop catalog with category, subcategory, and brand filtering
+- Global navbar search across product title, category, and brand
+- Product details pages
+- Product ratings, stock, pricing, and image galleries
+- Responsive product cards and action controls
+
+### Pagination & Carousels
+
+- Server-backed pagination with `ngx-pagination`
+- Independent pagination IDs for Home and Shop
+- Smooth scrolling when changing pages
+- Hero sliders and product/category carousels using `Swiper.js`
+
+### Reactive Cart & Wishlist
+
+- Angular Signals for immediate cart and wishlist updates
+- Navbar cart and wishlist counters
+- Add, remove, update, and clear cart items
+- Wishlist product toggling and dedicated wishlist page
+- Immediate counter synchronization after login and logout
+
+### Orders & Payments
+
+- Cash on delivery checkout
+- Stripe checkout-session integration
+- Shipping address form with Egyptian phone validation
+- Order history and completed order details
+
+### UI & Feedback
+
+- Tailwind CSS responsive design
+- Emerald/green FreshCart brand theme
+- Flowbite dropdown and UI behavior
+- Font Awesome icons
+- Loading indicator through `ngx-spinner`
+- Success/error notifications through `ngx-toastr`
+
+## Tech Stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | Angular v22 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| UI Utilities | Flowbite |
+| Icons | Font Awesome 7 |
+| State | Angular Signals and `computed()` |
+| Reactive Requests | RxJS |
+| Pagination | `ngx-pagination` |
+| Carousels | Swiper.js |
+| Notifications | `ngx-toastr` |
+| Loading Feedback | `ngx-spinner` |
+| Rendering | Angular SSR with client hydration |
+| Authentication | JWT stored in `localStorage` |
+
+## Angular Architecture
+
+- Standalone components and lazy-loaded feature routes
+- `inject()` based dependency injection
+- `@Service()` for application services
+- Signal-based state for cart, wishlist, account, search, menu, and form visibility
+- Reactive Forms with typed validation and custom cross-field validators
+- Route guards for authenticated-only experiences
+- HTTP interceptors for JWT headers, loading state, and API errors
+- SSR render modes:
+  - `Prerender` for static public authentication pages
+  - `Server` for dynamic catalog and public detail pages
+  - `Client` for protected, user-specific pages
+
+## Main Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Home page, featured products, categories, and carousels |
+| `/shop` | Product catalog, search, filtering, and pagination |
+| `/shop/:slug/:id` | Product details |
+| `/brands` | Brands catalog |
+| `/brands/:id` | Brand details |
+| `/categories` | Categories catalog |
+| `/categories/:slug/:id` | Category details |
+| `/login` | Sign in |
+| `/register` | Create account |
+| `/forgetpassword` | OTP-based password recovery |
+| `/cart` | Shopping cart |
+| `/wishlist` | Saved products |
+| `/checkout/:id` | Cash or online payment checkout |
+| `/allorders` | Order history |
+| `/account` | Account addresses |
+| `/account?tab=settings` | Profile and password settings |
+| `/change-password` | Dedicated change-password page |
+
+## Project Folder Structure
+
+```text
+src/
+├── app/
+│   ├── core/
+│   │   ├── guards/
+│   │   ├── interceptors/
+│   │   ├── models/
+│   │   └── services/
+│   ├── features/
+│   │   ├── account/
+│   │   ├── auth/
+│   │   ├── cart/
+│   │   ├── categories/
+│   │   ├── brands/
+│   │   ├── home/
+│   │   ├── payment/
+│   │   ├── shop/
+│   │   └── wishlist/
+│   ├── layouts/
+│   │   ├── navbar/
+│   │   └── footer/
+│   ├── shared/
+│   │   └── ui/
+│   ├── app.routes.ts
+│   ├── app.routes.server.ts
+│   └── app.config.ts
+├── environments/
+├── styles.css
+└── index.html
+public/
+├── assets/
+├── fonts/
+└── favicon.svg
+```
+
+## Local Setup
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm 10 or newer
+- Angular CLI 22
+
+### Clone and Run
 
 ```bash
+git clone https://github.com/Ahmed-Elsayed-93/FreshCart-E-Commerce-Platform.git
+cd FreshCart-E-Commerce-Platform
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Production Build
 
 ```bash
-ng generate component component-name
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The build output is generated in `dist/e-commerce`.
+
+### SSR Server
 
 ```bash
-ng generate --help
+npm run serve:ssr:e-commerce
 ```
 
-## Building
+## Environment Configuration
 
-To build the project run:
+The API base URL is configured in `src/environments/environment.ts`:
 
-```bash
-ng build
+```ts
+export const environment = {
+  baseUrl: 'https://ecommerce.routemisr.com/api/v1/',
+};
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Author
 
-## Running unit tests
+**Ahmed Elsayed**
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- GitHub: [Ahmed-Elsayed-93](https://github.com/Ahmed-Elsayed-93)
+- LinkedIn: [Ahmed Elsayed](https://www.linkedin.com/in/ahmed-elsayed20)
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+<div align="center">
 
-For end-to-end (e2e) testing, run:
+Built with Angular v22 and a fresh, modern e-commerce experience.
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+</div>
