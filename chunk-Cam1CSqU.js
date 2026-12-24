@@ -1,0 +1,1 @@
+import{Bt as yw,b as Bl,bt as ob,j as Hl}from"./main-ASXEZKSZ.js";var i=class n{static ɵfac=function(e){return new(e||n)};static ɵcmp=yw({type:n,selectors:[[`app-brand-details`]],decls:2,vars:0,template:function(e,d){e&1&&(Hl(0,`p`),ob(1,`brand-details works!`),Bl())},encapsulation:2})};export{i as BrandDetailsComponent};
