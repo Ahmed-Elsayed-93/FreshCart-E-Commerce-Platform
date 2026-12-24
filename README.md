@@ -20,8 +20,8 @@
 
 | Field | Value |
 | --- | --- |
-| Email | `demo@freshcart.com` |
-| Password | `FreshCart@123` |
+| Email | `hyje@mailinator.com` |
+| Password | `Aa123456@` |
 
 The credentials can be used to explore protected routes such as Cart, Wishlist, Checkout, Orders, Account, Addresses, and Change Password.
 
