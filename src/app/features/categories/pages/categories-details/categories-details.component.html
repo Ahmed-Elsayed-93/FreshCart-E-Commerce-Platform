@@ -1,0 +1,110 @@
+<section>
+  <!-- 1. البانر العلوي (Header Banner) -->
+  <header class="bg-gradient-to-r from-emerald-600 via-emerald-500 to-green-500 text-white py-12">
+    <div class="container mx-auto px-4">
+      <!-- مسار التنقل (Breadcrumb) -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-emerald-100 mb-6">
+        <a routerLink="/home" class="hover:text-white transition-colors">Home</a>
+        <span>/</span>
+        <a routerLink="/categories" class="hover:text-white transition-colors">Categories</a>
+        <span>/</span>
+        <span class="text-white font-medium">{{ categoryDetails()?.name }}</span>
+      </nav>
+
+      <!-- صورة التصنيف + العنوان والوصف -->
+      <div class="flex items-center gap-4">
+        <div
+          class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl p-2 flex items-center justify-center shadow-sm shrink-0"
+        >
+          <img
+            [src]="categoryDetails()?.image"
+            [alt]="categoryDetails()?.name"
+            class="w-full h-full object-contain rounded-lg bg-white p-1"
+          />
+        </div>
+
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight">
+            {{ categoryDetails()?.name }}
+          </h1>
+          <p class="text-emerald-50 text-sm md:text-base mt-1">
+            Choose a subcategory to browse products
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. المحتوى السفلي (زر الرجوع + العداد + كروت التصنيفات الفرعية أو حالة الفراغ) -->
+  <div class="container mx-auto px-4 py-10">
+    <!-- زر الرجوع (Back to Categories) -->
+    <a
+      routerLink="/categories"
+      class="inline-flex items-center gap-2 text-gray-600 hover:text-emerald-600 text-sm font-medium mb-6 transition-colors group"
+    >
+      <i
+        class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"
+      ></i>
+      <span>Back to Categories</span>
+    </a>
+
+    <!-- عنوان وعدد التصنيفات الفرعية (يظهر فقط إذا كان هناك تصنيفات فرعية) -->
+    @if (subCategories().length > 0) {
+      <h2 class="text-lg font-bold text-gray-800 mb-6">
+        {{ subCategories().length }} Subcategories in {{ categoryDetails()?.name }}
+      </h2>
+    }
+
+    <!-- شبكة التصنيفات الفرعية -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      @for (sub of subCategories(); track sub._id) {
+        <div
+          [routerLink]="['/shop']"
+          [queryParams]="{ subcategory: sub._id, name: sub.name }"
+          class="group bg-white border border-gray-100 hover:border-emerald-300 rounded-2xl shadow-sm hover:shadow-md p-6 flex flex-col items-start transition-all duration-300 cursor-pointer"
+        >
+          <!-- مربع أيقونة المجلد -->
+          <div
+            class="w-12 h-12 rounded-xl bg-emerald-50 group-hover:bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 transition-colors"
+          >
+            <i class="fa-solid fa-folder text-xl"></i>
+          </div>
+
+          <!-- اسم التصنيف الفرعي -->
+          <h3
+            class="text-gray-800 group-hover:text-emerald-600 font-bold text-base transition-colors"
+          >
+            {{ sub.name }}
+          </h3>
+        </div>
+      } @empty {
+        <!-- حالة عدم وجود تصنيفات فرعية (مطابقة للصورة) -->
+        <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+          <!-- الدائرة الرمادية بأيقونة المجلد -->
+          <div
+            class="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-4"
+          >
+            <i class="fa-solid fa-folder text-2xl"></i>
+          </div>
+
+          <!-- العنوان -->
+          <h3 class="text-lg font-bold text-gray-800 mb-1">No Subcategories Found</h3>
+
+          <!-- الوصف -->
+          <p class="text-sm text-gray-500 mb-6">
+            This category doesn't have any subcategories yet.
+          </p>
+
+          <!-- الزر الأخضر للانتقال إلى صفحة المنتجات -->
+          <a
+            routerLink="/shop"
+            [queryParams]="{ category: categoryDetails()?._id, name: categoryDetails()?.name }"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-6 py-2.5 rounded-lg transition-colors duration-200 shadow-sm"
+          >
+            View All Products in {{ categoryDetails()?.name }}
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>

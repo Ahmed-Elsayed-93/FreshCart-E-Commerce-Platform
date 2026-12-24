@@ -1,0 +1,388 @@
+<section class="min-h-screen bg-gray-50/50 py-6 md:py-10 px-4">
+  <div class="container mx-auto max-w-6xl">
+    <!-- 1. مسار التنقل العلوي (Breadcrumb) -->
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-gray-400 mb-5">
+      <a routerLink="/home" class="hover:text-emerald-600 transition-colors">Home</a>
+      <span>/</span>
+      <a routerLink="/cart" class="hover:text-emerald-600 transition-colors">Cart</a>
+      <span>/</span>
+      <span class="text-gray-700 font-medium">Checkout</span>
+    </nav>
+
+    <!-- 2. العنوان الرئيسي + زر الرجوع للسلة -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div class="flex items-center gap-3.5">
+        <div
+          class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0"
+        >
+          <i class="fa-solid fa-receipt text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold text-gray-900">Complete Your Order</h1>
+          <p class="text-xs text-gray-500 mt-0.5">Review your items and complete your purchase</p>
+        </div>
+      </div>
+
+      <a
+        routerLink="/cart"
+        class="inline-flex items-center gap-2 text-xs md:text-sm font-medium text-emerald-600 hover:text-emerald-700 transition-colors self-start sm:self-auto group"
+      >
+        <i
+          class="fa-solid fa-arrow-left text-xs transition-transform duration-200 group-hover:-translate-x-1"
+        ></i>
+        <span>Back to Cart</span>
+      </a>
+    </div>
+
+    <!-- 3. الفورم المربوطة بـ checkOutForm -->
+    <form
+      [formGroup]="checkOutForm"
+      (ngSubmit)="submitForm()"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+    >
+      <!-- ================= العمود الأيسر (8 أعمدة) ================= -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- الكارت الأول: Shipping Address (مربوط بـ formGroupName) -->
+        <div
+          formGroupName="shippingAddress"
+          class="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-xs"
+        >
+          <div class="bg-emerald-600 text-white px-6 py-4">
+            <h2 class="text-sm md:text-base font-bold flex items-center gap-2">
+              <i class="fa-solid fa-house text-xs"></i>
+              <span>Shipping Address</span>
+            </h2>
+            <p class="text-xs text-emerald-100 mt-0.5">Where should we deliver your order?</p>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- شريط التنبيه الأزرق -->
+            <div
+              class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 flex items-start gap-3"
+            >
+              <div
+                class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5"
+              >
+                <i class="fa-solid fa-info text-[11px]"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-blue-900">Delivery Information</h4>
+                <p class="text-[11px] text-blue-700/80 mt-0.5">
+                  Please ensure your address is accurate for smooth delivery
+                </p>
+              </div>
+            </div>
+
+            <!-- حقل المدينة (City) -->
+            <div class="space-y-1.5">
+              <label for="city" class="block text-xs font-semibold text-gray-700">
+                City <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <span
+                  class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 pointer-events-none"
+                >
+                  <i class="fa-solid fa-city text-xs"></i>
+                </span>
+                <input
+                  id="city"
+                  type="text"
+                  formControlName="city"
+                  placeholder="e.g. Cairo, Alexandria, Giza"
+                  class="w-full pl-10 pr-4 py-2.5 text-sm text-gray-800 bg-white border border-gray-200 rounded-xl placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                />
+              </div>
+              @if (
+                checkOutForm.get('shippingAddress.city')?.invalid &&
+                checkOutForm.get('shippingAddress.city')?.touched
+              ) {
+                <p class="text-[11px] text-red-500">City is required</p>
+              }
+            </div>
+
+            <!-- حقل عنوان الشارع (Street Address) -->
+            <div class="space-y-1.5">
+              <label for="details" class="block text-xs font-semibold text-gray-700">
+                Street Address <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <span
+                  class="absolute top-3 left-0 pl-3.5 flex items-start text-gray-400 pointer-events-none"
+                >
+                  <i class="fa-solid fa-location-dot text-xs"></i>
+                </span>
+                <textarea
+                  id="details"
+                  rows="3"
+                  formControlName="details"
+                  placeholder="Street name, building number, floor, apartment..."
+                  class="w-full pl-10 pr-4 py-2.5 text-sm text-gray-800 bg-white border border-gray-200 rounded-xl placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                ></textarea>
+              </div>
+              @if (
+                checkOutForm.get('shippingAddress.details')?.invalid &&
+                checkOutForm.get('shippingAddress.details')?.touched
+              ) {
+                <p class="text-[11px] text-red-500">Street address is required</p>
+              }
+            </div>
+
+            <!-- حقل رقم الهاتف (Phone Number) -->
+            <div class="space-y-1.5">
+              <label for="phone" class="block text-xs font-semibold text-gray-700">
+                Phone Number <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <span
+                  class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 pointer-events-none"
+                >
+                  <i class="fa-solid fa-phone text-xs"></i>
+                </span>
+                <input
+                  id="phone"
+                  type="tel"
+                  formControlName="phone"
+                  placeholder="01xxxxxxxxx"
+                  class="w-full pl-10 pr-36 py-2.5 text-sm text-gray-800 bg-white border border-gray-200 rounded-xl placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 transition-all"
+                />
+                <span
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[11px] text-gray-400 pointer-events-none"
+                >
+                  Egyptian numbers only
+                </span>
+              </div>
+              @if (
+                checkOutForm.get('shippingAddress.phone')?.invalid &&
+                checkOutForm.get('shippingAddress.phone')?.touched
+              ) {
+                <p class="text-[11px] text-red-500">
+                  Please enter a valid Egyptian phone number (010, 011, 012, 015)
+                </p>
+              }
+            </div>
+          </div>
+        </div>
+        <!-- الكارت الثاني: Payment Method (مربوط بـ flag) -->
+        <div class="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-xs">
+          <!-- الهيدر الأخضر -->
+          <div class="bg-emerald-600 text-white px-6 py-4">
+            <h2 class="text-sm md:text-base font-bold flex items-center gap-2">
+              <i class="fa-regular fa-credit-card text-xs"></i>
+              <span>Payment Method</span>
+            </h2>
+            <p class="text-xs text-emerald-100 mt-0.5">Choose how you'd like to pay</p>
+          </div>
+
+          <!-- خيارات الدفع التفاعلية -->
+          <div class="p-5 sm:p-6 space-y-4">
+            <!-- الخيار الأول: Cash on Delivery -->
+            <label class="block cursor-pointer">
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="cash"
+                [checked]="flag() === 'cash'"
+                (change)="flag.set('cash')"
+                class="peer sr-only"
+              />
+              <div
+                class="flex items-center justify-between gap-4 p-4 rounded-xl border border-gray-200 bg-white peer-checked:border-emerald-500 peer-checked:bg-emerald-50/30 hover:border-emerald-300 transition-all"
+              >
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-11 h-11 rounded-xl bg-gray-100 text-gray-500 [.peer:checked~div_&]:bg-emerald-600 [.peer:checked~div_&]:text-white flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <i class="fa-solid fa-money-bill-wave text-base"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-gray-900">Cash on Delivery</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">
+                      Pay when your order arrives at your doorstep
+                    </p>
+                  </div>
+                </div>
+
+                <!-- دائرة التحديد الخضراء -->
+                <div
+                  class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center text-transparent [.peer:checked~div_&]:bg-emerald-600 [.peer:checked~div_&]:border-emerald-600 [.peer:checked~div_&]:text-white shrink-0 transition-all"
+                >
+                  <i class="fa-solid fa-check text-xs"></i>
+                </div>
+              </div>
+            </label>
+
+            <!-- الخيار الثاني: Pay Online -->
+            <label class="block cursor-pointer">
+              <input
+                type="radio"
+                name="paymentMethod"
+                value="online"
+                [checked]="flag() === 'online'"
+                (change)="flag.set('online')"
+                class="peer sr-only"
+              />
+              <div
+                class="flex items-center justify-between gap-4 p-4 rounded-xl border border-gray-200 bg-white peer-checked:border-emerald-500 peer-checked:bg-emerald-50/30 hover:border-emerald-300 transition-all"
+              >
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-11 h-11 rounded-xl bg-gray-100 text-gray-500 [.peer:checked~div_&]:bg-emerald-600 [.peer:checked~div_&]:text-white flex items-center justify-center shrink-0 transition-colors"
+                  >
+                    <i class="fa-regular fa-credit-card text-base"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold text-gray-900">Pay Online</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">
+                      Secure payment with Credit/Debit Card via Stripe
+                    </p>
+                    <div class="flex items-center gap-2 mt-1.5 text-lg">
+                      <i class="fa-brands fa-cc-visa text-blue-800"></i>
+                      <i class="fa-brands fa-cc-mastercard text-orange-600"></i>
+                      <i class="fa-brands fa-cc-amex text-sky-600"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- دائرة التحديد الخضراء -->
+                <div
+                  class="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center text-transparent [.peer:checked~div_&]:bg-emerald-600 [.peer:checked~div_&]:border-emerald-600 [.peer:checked~div_&]:text-white shrink-0 transition-all"
+                >
+                  <i class="fa-solid fa-check text-xs"></i>
+                </div>
+              </div>
+            </label>
+
+            <!-- شريط الأمان السفلي -->
+            <div
+              class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3.5 flex items-center gap-3 mt-2"
+            >
+              <div
+                class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"
+              >
+                <i class="fa-solid fa-shield-halved text-xs"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-emerald-900">Secure &amp; Encrypted</h4>
+                <p class="text-[11px] text-emerald-700/80">
+                  Your payment info is protected with 256-bit SSL encryption
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= العمود الأيمن: ملخص الطلب (4 أعمدة) ================= -->
+      <!-- ================= العمود الأيمن: ملخص الطلب (4 أعمدة) ================= -->
+      <div class="lg:col-span-4 lg:sticky lg:top-6">
+        <div class="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-xs">
+          <!-- الهيدر الأخضر -->
+          <div class="bg-emerald-600 text-white px-6 py-4">
+            <h2 class="text-sm md:text-base font-bold flex items-center gap-2">
+              <i class="fa-solid fa-bag-shopping text-xs"></i>
+              <span>Order Summary</span>
+            </h2>
+            <p class="text-xs text-emerald-100 mt-0.5">
+              {{ cartDetails().products?.length || 0 }}
+              {{ cartDetails().products?.length === 1 ? 'item' : 'items' }}
+            </p>
+          </div>
+
+          <!-- محتوى الملخص -->
+          <div class="p-5 sm:p-6 space-y-5">
+            <!-- قائمة المنتجات الحقيقية من السلة -->
+            <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+              @for (item of cartDetails().products; track item.product._id) {
+                <div
+                  class="flex items-center justify-between gap-3 bg-gray-50/70 p-2.5 rounded-xl border border-gray-100"
+                >
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div
+                      class="w-12 h-12 rounded-lg bg-white border border-gray-100 p-1 flex items-center justify-center shrink-0"
+                    >
+                      <img
+                        [src]="item.product.imageCover"
+                        [alt]="item.product.title"
+                        class="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div class="min-w-0">
+                      <h4 class="text-xs font-semibold text-gray-800 truncate">
+                        {{ item.product.title }}
+                      </h4>
+                      <p class="text-[11px] text-gray-400 mt-0.5">
+                        {{ item.count }} × {{ item.price }} EGP
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-gray-900 shrink-0">
+                    {{ item.count * item.price }}
+                  </span>
+                </div>
+              }
+            </div>
+
+            <!-- تفاصيل الحساب -->
+            <div class="border-t border-gray-100 pt-4 space-y-2.5 text-xs md:text-sm">
+              <div class="flex items-center justify-between text-gray-500">
+                <span>Subtotal</span>
+                <span class="font-semibold text-gray-800">
+                  {{ cartDetails().totalCartPrice || 0 }} EGP
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between text-gray-500">
+                <span class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-truck text-gray-400 text-xs"></i>
+                  <span>Shipping</span>
+                </span>
+                <span class="font-bold text-emerald-600">FREE</span>
+              </div>
+            </div>
+
+            <!-- المجموع النهائي -->
+            <div class="border-t border-gray-100 pt-4 flex items-center justify-between">
+              <span class="text-sm font-bold text-gray-900">Total</span>
+              <span class="text-xl font-bold text-emerald-600">
+                {{ cartDetails().totalCartPrice || 0 }}
+                <span class="text-xs font-normal text-gray-500">EGP</span>
+              </span>
+            </div>
+
+            <!-- زر إتمام الطلب -->
+            <button
+              type="submit"
+              [disabled]="checkOutForm.invalid"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white text-sm font-semibold py-3.5 px-6 rounded-xl shadow-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-box text-xs"></i>
+              <span>
+                {{ flag() === 'cash' ? 'Place Order' : 'Pay Online Now' }}
+              </span>
+            </button>
+
+            <!-- شارات الثقة السفلية -->
+            <div
+              class="flex items-center justify-center gap-4 pt-2 border-t border-gray-100 text-[11px] text-gray-500"
+            >
+              <span class="flex items-center gap-1">
+                <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                <span>Secure</span>
+              </span>
+              <span class="flex items-center gap-1">
+                <i class="fa-solid fa-truck-fast text-blue-600"></i>
+                <span>Fast Delivery</span>
+              </span>
+              <span class="flex items-center gap-1">
+                <i class="fa-solid fa-rotate-left text-amber-500"></i>
+                <span>Easy Returns</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<app-incon></app-incon>

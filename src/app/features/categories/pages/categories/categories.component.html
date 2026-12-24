@@ -1,0 +1,146 @@
+<section>
+  <header class="bg-gradient-to-r from-emerald-600 via-emerald-500 to-green-500 text-white py-20">
+    <div class="container mx-auto px-4">
+      <!-- مسار التنقل (Breadcrumb) -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-emerald-100 mb-6">
+        <a routerLink="/home" class="hover:text-white transition-colors"> Home </a>
+        <span>/</span>
+        <span class="text-white font-medium">Categories</span>
+      </nav>
+
+      <!-- المحتوى الرئيسي (الأيقونة + العنوان والوصف) -->
+      <div class="flex items-center gap-4">
+        <!-- مربع الأيقونة -->
+        <div
+          class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-sm shrink-0"
+        >
+          <i class="fa-solid fa-layer-group text-2xl text-white"></i>
+        </div>
+
+        <!-- النصوص -->
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight">All Categories</h1>
+          <p class="text-emerald-50 text-sm md:text-base mt-1">
+            Browse our wide range of product categories
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <div class="grid mt-20 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+      @for (cateogiry of allCateogiry(); track cateogiry._id) {
+        <div
+          [routerLink]="['/categories', cateogiry.slug, cateogiry._id]"
+          class="group h-90 bg-white border border-gray-100 hover:border-emerald-300 rounded-2xl shadow-sm hover:shadow-lg p-6 flex flex-col items-center justify-center text-center transition-all duration-300 cursor-pointer"
+        >
+          <div
+            class="w-full h-full rounded-2xl overflow-hidden mb-4 flex items-center justify-center"
+          >
+            <img
+              [src]="cateogiry.image"
+              [alt]="cateogiry.name"
+              class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+            />
+          </div>
+
+          <h3
+            class="text-gray-900 group-hover:text-emerald-600 text-lg font-bold tracking-wide transition-colors duration-300"
+          >
+            {{ cateogiry.name }}
+          </h3>
+
+          <div
+            class="mt-2 flex items-center justify-center gap-1.5 text-emerald-600 text-sm font-medium opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+          >
+            <span>View Subcategories</span>
+            <i
+              class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"
+            ></i>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="bg-emerald-50/70 border-y border-emerald-100/60 py-8 mt-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1. Free Shipping -->
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-truck text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Free Shipping</h4>
+            <p class="text-xs md:text-sm text-gray-500">On orders over 500 EGP</p>
+          </div>
+        </div>
+
+        <!-- 2. Easy Returns -->
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-rotate-left text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Easy Returns</h4>
+            <p class="text-xs md:text-sm text-gray-500">14-day return policy</p>
+          </div>
+        </div>
+
+        <!-- 3. Secure Payment -->
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800 text-sm md:text-base">Secure Payment</h4>
+            <p class="text-xs md:text-sm text-gray-500">100% secure checkout</p>
+          </div>
+        </div>
+
+        <!-- 4. 24/7 Support -->
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-headset text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800 text-sm md:text-base">24/7 Support</h4>
+            <p class="text-xs md:text-sm text-gray-500">Contact us anytime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 
+  <div 
+  [routerLink]="['/categories', category.slug, category._id]"
+  class="group bg-white border border-gray-100 hover:border-emerald-300 rounded-2xl shadow-sm hover:shadow-lg p-5 flex flex-col items-center text-center transition-all duration-300 cursor-pointer"
+>
+  <div class="w-full h-56 rounded-xl overflow-hidden mb-5 flex items-center justify-center bg-white">
+    <img 
+      [src]="category.image" 
+      [alt]="category.name" 
+      class="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-110"
+    />
+  </div>
+
+  <h3 class="text-gray-900 group-hover:text-emerald-600 text-xl font-bold transition-colors duration-300">
+    {{ category.name }}
+  </h3>
+
+  <div class="mt-2 flex items-center justify-center gap-1.5 text-emerald-600 text-sm font-medium opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+    <span>View Subcategories</span>
+    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+  </div>
+</div> -->
+</section>

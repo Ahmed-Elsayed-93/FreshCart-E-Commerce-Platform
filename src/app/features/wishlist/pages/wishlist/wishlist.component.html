@@ -1,0 +1,97 @@
+<section>
+  <div class="container mx-auto p-6">
+    <div class="mb-8">
+      <div class="mb-2 flex items-center gap-3 text-3xl font-bold text-gray-900">
+        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500 text-white">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <h1>My Wishlist</h1>
+      </div>
+      <p class="text-lg text-gray-500">
+        You have
+        <span class="font-bold text-red-500">
+          {{ wishlistProducts().length }}
+          {{ wishlistProducts().length === 1 ? 'item' : 'items' }}
+        </span>
+        in your wishlist
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      @for (product of wishlistProducts(); track product._id) {
+        <article
+          class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-4 transition hover:-translate-y-1 hover:border-red-100 hover:shadow-lg"
+        >
+          <a
+            [routerLink]="['/shop', product.slug, product._id]"
+            class="flex h-52 items-center justify-center overflow-hidden rounded-xl bg-gray-50"
+          >
+            <img
+              [src]="product.imageCover"
+              [alt]="product.title"
+              class="h-full w-full object-contain transition-transform group-hover:scale-105"
+            />
+          </a>
+
+          <div class="mt-4 flex flex-1 flex-col">
+            <span class="mb-1 text-xs font-medium text-gray-400">
+              {{ product.category?.name }}
+            </span>
+            <h2 class="line-clamp-2 min-h-12 text-sm font-semibold text-gray-800">
+              <a [routerLink]="['/shop', product.slug, product._id]" class="hover:text-red-500">
+                {{ product.title }}
+              </a>
+            </h2>
+            <span class="mt-3 text-lg font-bold text-gray-900">
+              {{ product.price | currency: 'EGP' }}
+            </span>
+
+            <div class="mt-4 grid grid-cols-[1fr_auto] gap-3">
+              <button
+                type="button"
+                (click)="addToCart(product._id)"
+                class="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              >
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>Add to Cart</span>
+              </button>
+              <button
+                type="button"
+                (click)="removeItem(product._id)"
+                aria-label="Remove from wishlist"
+                class="flex h-11 w-11 items-center justify-center rounded-xl border border-red-100 bg-red-50 text-red-500 transition hover:bg-red-100"
+              >
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div
+          class="col-span-full mx-auto flex min-h-[55vh] max-w-md flex-col items-center justify-center px-4 text-center"
+        >
+          <div
+            class="mb-6 flex h-36 w-36 items-center justify-center rounded-full bg-gray-100/80"
+          >
+            <i class="fa-solid fa-heart text-5xl text-gray-400"></i>
+          </div>
+          <h2 class="mb-3 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
+            Your wishlist is empty
+          </h2>
+          <p class="mb-8 text-base leading-relaxed text-gray-500">
+            Looks like you haven't saved anything yet.
+            <br class="hidden sm:block" />
+            Start exploring our products!
+          </p>
+          <button
+            routerLink="/shop"
+            class="inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-600 px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-md"
+          >
+            <span>Start Shopping</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

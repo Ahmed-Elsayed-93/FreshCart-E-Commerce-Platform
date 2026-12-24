@@ -1,0 +1,5 @@
+@if (total() > pageSize()) {
+  <div class="flex justify-center mt-20">
+    <pagination-controls [id]="id()" (pageChange)="onPageChange($event)" />
+  </div>
+}

@@ -1,0 +1,201 @@
+<section>
+  <div class="container my-4">
+    <app-section-title title="Featured" highlight="Products"></app-section-title>
+
+    <div id="homeProductsGrid" class="grid mt-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      @for (
+        product of allProducts()
+          | paginate
+            : { id: 'homePag', itemsPerPage: pageSize(), currentPage: p(), totalItems: total() };
+        track product.id
+      ) {
+        <app-card [product]="product"></app-card>
+      }
+    </div>
+
+    <app-pagination
+      id="homePag"
+      [pageSize]="pageSize()"
+      [p]="p()"
+      [total]="total()"
+      (pageChanged)="pageChanged($event)"
+    />
+
+    <!-- الحاوية الرئيسية ذات الخلفية الخضراء الفاتحة جداً والظل الناعم -->
+    <div
+      class="--tw-gradient-position my-20 from-emerald-50/80 via-teal-50/40 to-white border border-emerald-100/80 rounded-3xl p-6 md:p-10 lg:p-12 shadow-lg shadow-emerald-900/5"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- 1. الجزء الأيسر: النشرة البريدية (Newsletter) - 7 أعمدة -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- الشارة العلوية (الأيقونة + NEWSLETTER) -->
+          <div class="flex items-center gap-3.5">
+            <div
+              class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0"
+            >
+              <i class="fa-regular fa-envelope text-xl"></i>
+            </div>
+            <div>
+              <span class="block text-xs font-bold tracking-wider text-emerald-600 uppercase">
+                NEWSLETTER
+              </span>
+              <span class="text-xs text-gray-500"> 50,000+ subscribers </span>
+            </div>
+          </div>
+
+          <!-- العنوان الرئيسي والوصف -->
+          <div class="space-y-2">
+            <h2
+              class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight"
+            >
+              Get the Freshest Updates <span class="text-emerald-600">Delivered Free</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-500">
+              Weekly recipes, seasonal offers & exclusive member perks.
+            </p>
+          </div>
+
+          <!-- شارات المميزات الثلاث (Pills) -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span
+              class="inline-flex items-center gap-2 bg-white border border-gray-100 shadow-xs px-3.5 py-2 rounded-full text-xs font-medium text-gray-700"
+            >
+              <span
+                class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"
+              >
+                <i class="fa-solid fa-leaf font-size: 10px"></i>
+              </span>
+              <span>Fresh Picks Weekly</span>
+            </span>
+
+            <span
+              class="inline-flex items-center gap-2 bg-white border border-gray-100 shadow-xs px-3.5 py-2 rounded-full text-xs font-medium text-gray-700"
+            >
+              <span
+                class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"
+              >
+                <i class="fa-solid fa-truck font-size: 10px"></i>
+              </span>
+              <span>Free Delivery Codes</span>
+            </span>
+
+            <span
+              class="inline-flex items-center gap-2 bg-white border border-gray-100 shadow-xs px-3.5 py-2 rounded-full text-xs font-medium text-gray-700"
+            >
+              <span
+                class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center"
+              >
+                <i class="fa-solid fa-tag font-size: 10px"></i>
+              </span>
+              <span>Members-Only Deals</span>
+            </span>
+          </div>
+
+          <!-- فورم الاشتراك (حقل الإيميل + زر Subscribe) -->
+          <form class="space-y-2.5 pt-1">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <input
+                type="email"
+                placeholder="you@example.com"
+                class="flex-1 bg-white border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 shadow-xs transition-all"
+              />
+              <button
+                type="submit"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-7 py-3.5 rounded-xl shadow-md shadow-emerald-600/20 hover:shadow-lg transition-all duration-200 inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer group"
+              >
+                <span>Subscribe</span>
+                <i
+                  class="fa-solid fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1"
+                ></i>
+              </button>
+            </div>
+
+            <p class="text-[11px] text-gray-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+              <span>Unsubscribe anytime. No spam, ever.</span>
+            </p>
+          </form>
+        </div>
+
+        <!-- 2. الجزء الأيمن: كارت تطبيق الموبايل الداكن (Mobile App) - 5 أعمدة -->
+        <div class="lg:col-span-5">
+          <div
+            class="relative overflow-hidden --tw-gradient-position from-slate-900 via-[#0f2424] to-slate-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl"
+          >
+            <!-- إضاءة خضراء خفيفة في الخلفية العلوية اليمنى للكارت -->
+            <div
+              class="absolute -top-16 -right-16 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"
+            ></div>
+
+            <div class="relative z-10 space-y-5">
+              <!-- شارة MOBILE APP -->
+              <span
+                class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/20 text-emerald-400 text-[11px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full"
+              >
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>MOBILE APP</span>
+              </span>
+
+              <!-- العنوان والوصف -->
+              <div class="space-y-1.5">
+                <h3 class="text-xl sm:text-2xl font-bold text-white">Shop Faster on Our App</h3>
+                <p class="text-xs sm:text-sm text-slate-400">
+                  Get app-exclusive deals & 15% off your first order.
+                </p>
+              </div>
+
+              <!-- أزرار التحميل (App Store & Google Play) -->
+              <div class="space-y-3 pt-1">
+                <!-- App Store -->
+                <a
+                  href="javascript:void(0)"
+                  class="flex items-center gap-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-all duration-200 group"
+                >
+                  <i class="fa-brands fa-apple text-2xl text-white"></i>
+                  <div>
+                    <span
+                      class="block font-size: 10px text-slate-400 uppercase tracking-wider leading-none"
+                    >
+                      DOWNLOAD ON
+                    </span>
+                    <span class="block text-sm font-semibold text-white mt-1"> App Store </span>
+                  </div>
+                </a>
+
+                <!-- Google Play -->
+                <a
+                  href="javascript:void(0)"
+                  class="flex items-center gap-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-all duration-200 group"
+                >
+                  <i class="fa-brands fa-google-play text-xl text-white"></i>
+                  <div>
+                    <span
+                      class="block font-size: 10px text-slate-400 uppercase tracking-wider leading-none"
+                    >
+                      GET IT ON
+                    </span>
+                    <span class="block text-sm font-semibold text-white mt-1"> Google Play </span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- التقييم والتحميلات -->
+              <div class="flex items-center gap-2 pt-1 text-xs text-slate-400">
+                <div class="flex items-center gap-0.5 text-amber-400 text-[11px]">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <span>4.9 • 100K+ downloads</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-incon></app-incon>
+</section>

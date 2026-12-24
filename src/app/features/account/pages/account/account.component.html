@@ -1,0 +1,239 @@
+<section>
+  <header class="bg-emerald-600 text-white py-10">
+    <div class="container mx-auto px-4">
+      <nav aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-sm text-emerald-100">
+        <a routerLink="/home" class="hover:text-white">Home</a>
+        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        <span class="font-medium text-white">My Account</span>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-white">
+          <i class="fa-regular fa-user text-2xl"></i>
+        </span>
+        <div>
+          <h1 class="text-3xl font-bold">My Account</h1>
+          <p class="mt-1 text-emerald-50">Manage your addresses and account settings</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full items-start">
+      <aside class="lg:col-span-3 w-full">
+        <div class="w-full rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <h2 class="mb-3 font-bold text-gray-900">My Account</h2>
+          <div class="space-y-1">
+            <button
+              type="button"
+              (click)="setTab('addresses')"
+              [class]="activeTab() === 'addresses'
+                ? 'flex w-full items-center justify-between rounded-xl bg-emerald-50 px-4 py-3 font-semibold text-emerald-700'
+                : 'flex w-full items-center justify-between rounded-xl px-4 py-3 font-medium text-gray-600 hover:bg-gray-50'"
+            >
+              <span class="flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-regular fa-address-book"></i>
+                My Addresses
+              </span>
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <button
+              type="button"
+              (click)="setTab('settings')"
+              [class]="activeTab() === 'settings'
+                ? 'flex w-full items-center justify-between rounded-xl bg-emerald-50 px-4 py-3 font-semibold text-emerald-700'
+                : 'flex w-full items-center justify-between rounded-xl px-4 py-3 font-medium text-gray-600 hover:bg-gray-50'"
+            >
+              <span class="flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+              </span>
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-9 w-full min-w-0">
+        @if (activeTab() === 'addresses') {
+          <div class="rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <div class="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+              <h2 class="text-lg font-bold text-gray-900">My Addresses</h2>
+              <button type="button" (click)="openAddressForm()"
+                class="flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">
+                <i class="fa-solid fa-plus"></i>
+                Add Address
+              </button>
+            </div>
+
+            @if (isAddressFormOpen()) {
+              <form [formGroup]="addressForm" (ngSubmit)="addAddress()" class="border-b border-gray-100 p-6">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div>
+                    <label for="addressName" class="mb-1.5 block text-sm font-medium text-gray-700">Name</label>
+                    <input id="addressName" formControlName="name" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                    @if (addressForm.get('name')?.invalid && addressForm.get('name')?.touched) {
+                      <p class="mt-1 text-sm text-red-600">Name is required.</p>
+                    }
+                  </div>
+                  <div>
+                    <label for="addressCity" class="mb-1.5 block text-sm font-medium text-gray-700">City</label>
+                    <input id="addressCity" formControlName="city" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                    @if (addressForm.get('city')?.invalid && addressForm.get('city')?.touched) {
+                      <p class="mt-1 text-sm text-red-600">City is required.</p>
+                    }
+                  </div>
+                  <div>
+                    <label for="addressDetails" class="mb-1.5 block text-sm font-medium text-gray-700">Details</label>
+                    <input id="addressDetails" formControlName="details" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                    @if (addressForm.get('details')?.invalid && addressForm.get('details')?.touched) {
+                      <p class="mt-1 text-sm text-red-600">Address details are required.</p>
+                    }
+                  </div>
+                  <div>
+                    <label for="addressPhone" class="mb-1.5 block text-sm font-medium text-gray-700">Phone</label>
+                    <input id="addressPhone" formControlName="phone" inputmode="tel" class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                    @if (addressForm.get('phone')?.invalid && addressForm.get('phone')?.touched) {
+                      <p class="mt-1 text-sm text-red-600">Enter a valid Egyptian phone number.</p>
+                    }
+                  </div>
+                </div>
+                <div class="mt-5 flex justify-end gap-3">
+                  <button type="button" (click)="closeAddressForm()" class="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">Cancel</button>
+                  <button type="submit" [disabled]="addressForm.invalid" class="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">Save Address</button>
+                </div>
+              </form>
+            }
+
+            @if (addresses().length) {
+              <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-2">
+                @for (address of addresses(); track address._id) {
+                  <article class="rounded-xl border border-gray-200 p-5">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 class="font-bold text-gray-900">{{ address.name }}</h3>
+                        <p class="mt-1 text-sm text-gray-600">{{ address.details }}, {{ address.city }}</p>
+                        <p class="mt-1 text-sm text-gray-500">{{ address.phone }}</p>
+                      </div>
+                      <button type="button" (click)="deleteAddress(address._id)" aria-label="Delete address"
+                        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-500 hover:bg-red-100">
+                        <i class="fa-regular fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </article>
+                }
+              </div>
+            } @else {
+              <div class="p-10 text-center">
+                <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                  <i class="fa-regular fa-address-book text-2xl"></i>
+                </span>
+                <h3 class="mt-4 font-bold text-gray-900">No saved addresses yet</h3>
+                <button type="button" (click)="openAddressForm()" class="mt-4 cursor-pointer text-sm font-semibold text-emerald-600 hover:underline">
+                  + Add Your First Address
+                </button>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="space-y-6">
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <div class="border-b border-gray-100 px-6 py-5">
+                <h2 class="text-lg font-bold text-gray-900">Profile Information</h2>
+              </div>
+
+              <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="space-y-5 p-6">
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  <div>
+                    <label for="name" class="mb-1.5 block text-sm font-medium text-gray-700">Name</label>
+                    <input id="name" formControlName="name" type="text"
+                      class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                  </div>
+                  <div>
+                    <label for="email" class="mb-1.5 block text-sm font-medium text-gray-700">Email</label>
+                    <input id="email" formControlName="email" type="email"
+                      class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                  </div>
+                </div>
+                <div>
+                  <label for="phone" class="mb-1.5 block text-sm font-medium text-gray-700">Phone</label>
+                  <input id="phone" formControlName="phone" type="tel"
+                    class="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                </div>
+
+                <button type="submit" [disabled]="profileForm.invalid"
+                  class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  Save Changes
+                </button>
+              </form>
+
+              <div class="grid grid-cols-1 gap-4 border-t border-gray-100 bg-gray-50 px-6 py-4 sm:grid-cols-2">
+                <div>
+                  <p class="text-xs text-gray-400">User ID</p>
+                  <p class="mt-1 truncate text-sm font-semibold text-gray-700">{{ userId() || 'Unavailable' }}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400">Role</p>
+                  <p class="mt-1 text-sm font-semibold text-gray-700">user</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <div class="border-b border-gray-100 px-6 py-5">
+                <h2 class="text-lg font-bold text-gray-900">Change Password</h2>
+              </div>
+
+              <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="space-y-5 p-6">
+                @for (field of [
+                  { control: 'currentPassword', label: 'Current Password', show: showCurrentPassword },
+                  { control: 'password', label: 'New Password', show: showPassword },
+                  { control: 'rePassword', label: 'Confirm New Password', show: showRePassword }
+                ]; track field.control) {
+                  <div>
+                    <label [for]="field.control" class="mb-1.5 block text-sm font-medium text-gray-700">{{ field.label }}</label>
+                    <div class="relative">
+                      <input [id]="field.control" [formControlName]="field.control"
+                        [type]="field.show() ? 'text' : 'password'" autocomplete="new-password"
+                        class="w-full rounded-xl border border-gray-200 px-4 py-3 pe-12 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" />
+                      <button type="button" (click)="field.show.set(!field.show())"
+                        class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-gray-400 hover:text-amber-600"
+                        [attr.aria-label]="field.show() ? 'Hide password' : 'Show password'">
+                        <i [class]="field.show() ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'"></i>
+                      </button>
+                    </div>
+                    @if (passwordForm.get(field.control)?.invalid && passwordForm.get(field.control)?.touched) {
+                      @if (field.control === 'currentPassword') {
+                        <p class="mt-1.5 text-sm text-red-600">Current password is required</p>
+                      } @else if (field.control === 'password') {
+                        @if (passwordForm.get('password')?.hasError('required')) {
+                          <p class="mt-1.5 text-sm text-red-600">New password is required</p>
+                        } @else if (passwordForm.get('password')?.hasError('minlength')) {
+                          <p class="mt-1.5 text-sm text-red-600">New password must be at least 6 characters</p>
+                        }
+                      } @else {
+                        <p class="mt-1.5 text-sm text-red-600">Confirm password is required</p>
+                      }
+                    }
+                  </div>
+                }
+
+                @if (passwordForm.hasError('passwordsMismatch') && passwordForm.get('rePassword')?.touched) {
+                  <p class="text-sm text-red-600">Passwords do not match</p>
+                }
+
+                <button type="submit" [disabled]="passwordForm.invalid"
+                  class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-white hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-50">
+                  <i class="fa-solid fa-key"></i>
+                  Change Password
+                </button>
+              </form>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
