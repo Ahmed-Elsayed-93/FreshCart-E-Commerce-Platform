@@ -4,7 +4,7 @@
 
 **FreshCart** is a modern, responsive e-commerce platform built with **Angular v22**, reusable standalone components, Angular Signals, server-side rendering, and Tailwind CSS.
 
-[Live Demo](#) · [GitHub Repository](https://github.com/Ahmed-Elsayed-93/FreshCart-E-Commerce-Platform)
+[Live Demo](https://freshcart-e-commerce-platform-k8zs.vercel.app) · [GitHub Repository](https://github.com/Ahmed-Elsayed-93/FreshCart-E-Commerce-Platform)
 
 ![Angular](https://img.shields.io/badge/Angular-v22-DD0031?logo=angular)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript)
